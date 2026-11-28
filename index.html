@@ -12,11 +12,11 @@
 <meta name="apple-mobile-web-app-title" content="Quản Lý Ca">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="./icons/icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--green:#0f2e1f;--green2:#16a34a;--green3:#dcfce7;--bg:#f0f4f1;--card:#fff;--muted:#667085;--line:#e6eae6;--radius:22px}
@@ -76,8 +76,8 @@ th{background:#f8faf8}
 <div class="app">
   <div class="top">
     <div class="top-row">
-      <div class="logo"><img src="./icons/icon-512.png" alt="Quản Lý Ca"></div>
-      <div style="flex:1"><h1>Quản Lý Ca</h1><p>Checklist • Báo cáo ảnh • Phân kệ • Trao sao</p><p style="font-size:12px;margin:6px 0 0;background:rgba(255,255,255,.18);display:inline-block;padding:4px 10px;border-radius:999px">👑 Quản lý: <b id="managerNameTop">Quản lý</b> • 🔒 Chỉ Admin mới đổi được</p></div>
+      <div class="logo"><img src="./icon-512.png" alt="Quản Lý Ca"></div>
+      <div style="flex:1"><h1>Quản Lý Ca</h1><p>Checklist • Báo cáo ảnh • Phân kệ • Trao sao</p></div>
       <span class="pill" id="todayPill">Hôm nay</span>
     </div>
     <div class="holiday" id="holidayBox">🎉 <div><b id="holidayTitle">Đang cập nhật lịch lễ…</b><br><span id="holidaySub"></span></div></div>
@@ -95,7 +95,7 @@ th{background:#f8faf8}
       <h2>👋 Xin chào, <span id="helloName">bạn</span></h2>
       <p class="muted" id="helloMeta">Chọn tên, ca và khu vực để bắt đầu tick. Dữ liệu chỉ giữ 15 ngày, quá 15 ngày tự động xóa.</p>
       <div class="row" style="margin-top:10px">
-        <select id="selName"><option value="">— Chọn tên —</option></select><p class="muted" style="font-size:12px;margin-top:6px">🔒 Tên nhân viên do Admin quản lý. Nhân viên không tự thêm / sửa tên. Muốn thêm người mới, báo Admin.</p>
+        <select id="selName"><option value="">— Chọn tên —</option><option>Liên</option><option>Tuấn</option><option>Ly</option><option>Phương</option><option>Loan</option><option>Thùy</option><option>Thủy</option><option>NV Thu Ngân</option><option>Khác</option></select>
         <select id="selCa"><option>Ca Sáng</option><option>Ca Chiều</option><option>Ca Tối</option></select>
       </div>
       <div style="margin-top:10px"><select id="selKV"><option>FRESH</option><option>FMCG</option><option>THU NGÂN</option></select></div>
@@ -144,18 +144,12 @@ th{background:#f8faf8}
     <div class="card"><h2>⭐ Trao sao & Giờ công</h2><p class="muted">1 sao = sạch sẽ gọn gàng. 2 sao = kệ ngay ngắn, đầy đủ, đúng sản phẩm. Tổng 3 sao/ca + sao thêm nếu tăng ca tạo doanh thu. Trừ giờ công nếu kệ có tồn nhưng không châm hàng, không đúng đủ sản phẩm.</p>
       <label>Chọn kệ hôm nay</label><div style="margin-top:8px"><select id="selKe"><option>Kệ 1–10 - Tuấn</option><option>Kệ 11–20 - Ly</option><option>Kệ 21–30 / SIS - Phương</option><option>Kệ 31–40 - Loan</option><option>Kệ 41–50 - Thùy</option><option>Kệ 51–59 / Bánh Tươi - Thủy</option><option>5 tủ đông + 4 tủ mát - Liên</option><option>Kệ sau/trước thu ngân</option></select></div>
       <div class="stars" style="margin:12px 0" id="starBox"><button onclick="setStar(1)">⭐</button><button onclick="setStar(2)">⭐</button><button onclick="setStar(3)">⭐</button><span id="starText" style="font-weight:800;margin-left:8px">Chưa chọn sao</span></div>
-      <p class="muted" id="starLockNote" style="color:#991b1b">🔒 Trao sao / trừ giờ công chỉ Admin mới làm được. Nhân viên chỉ xem sao của mình.</p><button class="btn btn-green" id="btnSaveStar" onclick="saveStar()">💾 Lưu sao cho kệ này (Admin)</button>
+      <button class="btn btn-green" onclick="saveStar()">💾 Lưu sao cho kệ này</button>
     </div>
   </div>
 
   <!-- ADMIN -->
   <div id="page-admin" class="page">
-    <div class="card" id="adminLockCard"><h2>🔐 Khu vực Admin</h2><p class="muted">Chỉ Quản lý mới vào được. Nhân viên không chỉnh sửa được tên quản lý, tên nhân viên hay sao / giờ công.</p><div id="adminLoginBox"><label>Mã PIN Admin (mặc định: 1234)</label><input type="text" id="adminPinInput" inputmode="numeric" placeholder="Nhập mã PIN Admin"><button class="btn btn-green" style="margin-top:10px" onclick="unlockAdmin()">🔓 Mở khóa Admin</button><p class="muted" style="margin-top:8px">Quên PIN? Admin giữ mã. Nhân viên không có mã sẽ không mở được.</p></div><div id="adminUnlockedBox" style="display:none"><p style="color:#166534;font-weight:800">✅ Đã mở khóa Admin - Bạn có thể đổi tên Quản lý, tên nhân viên, sao và PIN.</p><button class="btn btn-light" onclick="lockAdmin()">🔒 Khóa lại Admin</button></div></div>
-    <div class="card" id="adminSettingsCard" style="display:none"><h2>⚙️ Chỉ Admin mới sửa được</h2>
-      <label>👑 Tên Quản lý hiện tại</label><input type="text" id="inpManager" placeholder="Ví dụ: Anh Tuấn - Quản lý"><button class="btn btn-green" style="margin-top:8px" onclick="saveManager()">💾 Lưu tên Quản lý</button>
-      <div style="height:14px"></div><label>🔑 Đổi mã PIN Admin</label><input type="text" id="inpNewPin" placeholder="PIN mới, ví dụ 5678"><button class="btn btn-light" style="margin-top:8px" onclick="changePin()">Đổi PIN</button>
-      <div style="height:14px"></div><label>👥 Danh sách Tên Nhân viên (chỉ Admin thêm / xóa / sửa)</label><div id="empList"></div><div class="row" style="margin-top:8px"><input type="text" id="inpNewEmp" placeholder="Tên nhân viên mới"><button class="btn btn-green" onclick="addEmp()">+ Thêm</button></div><p class="muted">Nhân viên chỉ được chọn tên trong danh sách này, không tự thêm tên mới, không sửa tên người khác.</p>
-    </div>
     <div class="card"><h2>👑 Admin - Xem 15 ngày</h2><div class="badge15">Dữ liệu chỉ giữ 15 ngày. Hôm nay <b id="adminToday"></b> • Xem từ <b id="adminFrom"></b> đến nay. Bản ghi cũ hơn tự động xóa.</div>
       <div style="margin-top:12px" class="row"><input type="date" id="adminDate"><select id="adminName"><option value="">Tất cả mọi người</option><option>Liên</option><option>Tuấn</option><option>Ly</option><option>Phương</option><option>Loan</option><option>Thùy</option><option>Thủy</option><option>NV Thu Ngân</option></select></div>
       <div class="row" style="margin-top:10px"><button class="btn btn-green" onclick="renderAdmin()">🔍 Lọc</button><button class="btn btn-light" onclick="exportData()">⬇️ Xuất dữ liệu</button></div>
@@ -202,21 +196,8 @@ const CHECKS={
  "FRESH - Ca chiều":["Nhận bàn giao từ ca sáng, kiểm tra công việc lại.","Đóng vỉ thịt, cá các loại. Xịt rửa tủ thịt.","Hỗ trợ thanh toán khi khách đông.","Vào giờ chợ đăng Zalo bán hàng, rao mời trong siêu thị, dán tem giảm giá theo các khung giờ.","Sau 19h QC vòng đời củ quả, trái cây.","Sau 21h10 hủy thịt, cá nếu không bán hết. Xịt rửa tủ cá.","Cuối ca quét dọn khu vực FRESH, tắt đèn tủ cá, đóng cửa kính.","Chụp hình báo cáo đầy đủ công việc trong ca."]
 };
 const KEY="quanlyca_v2";
-let _raw=JSON.parse(localStorage.getItem(KEY)||'{}');
-let state={ticks:_raw.ticks||{},stars:_raw.stars||{},profile:_raw.profile||{name:"",ca:"Ca Sáng",kv:"FRESH"},settings:_raw.settings||{manager:"Quản lý",employees:["Liên","Tuấn","Ly","Phương","Loan","Thùy","Thủy","NV Thu Ngân"],pin:"1234"}};
-let isAdmin=false;
-function populateEmployees(){let sel=document.getElementById("selName");let cur=sel.value;sel.innerHTML='<option value="">— Chọn tên —</option>'+state.settings.employees.map(n=>'<option>'+n+'</option>').join('');if(cur)sel.value=cur;let adm=document.getElementById("adminName");if(adm){adm.innerHTML='<option value="">Tất cả mọi người</option>'+state.settings.employees.map(n=>'<option>'+n+'</option>').join('');}}
-function renderEmpList(){let el=document.getElementById("empList");if(!el)return;el.innerHTML=state.settings.employees.map((n,i)=>'<div style="display:flex;gap:8px;margin-bottom:8px"><input type="text" value="'+n+'" id="emp-'+i+'" readonly style="background:#f8faf8"><button class="btn btn-light" style="width:auto;padding:10px 12px" onclick="renameEmp('+i+')">Sửa</button><button class="btn btn-light" style="width:auto;padding:10px 12px" onclick="removeEmp('+i+')">Xóa</button></div>').join('');}
-function unlockAdmin(){let v=document.getElementById("adminPinInput").value.trim();if(v===state.settings.pin){isAdmin=true;document.getElementById("adminLoginBox").style.display="none";document.getElementById("adminUnlockedBox").style.display="block";document.getElementById("adminSettingsCard").style.display="block";renderEmpList();document.getElementById("inpManager").value=state.settings.manager;updateStarLock();alert("Đã mở khóa Admin. Giờ bạn có thể đổi tên Quản lý và tên nhân viên.");}else{alert("Sai mã PIN Admin. Chỉ Quản lý mới có mã.");}}
-function lockAdmin(){isAdmin=false;document.getElementById("adminLoginBox").style.display="block";document.getElementById("adminUnlockedBox").style.display="none";document.getElementById("adminSettingsCard").style.display="none";updateStarLock();}
-function saveManager(){if(!isAdmin){alert("Chỉ Admin mới đổi được tên Quản lý.");return;}let v=document.getElementById("inpManager").value.trim();if(!v){alert("Nhập tên Quản lý");return;}state.settings.manager=v;save();document.getElementById("managerNameTop").innerText=v;alert("Đã lưu tên Quản lý: "+v);}
-function changePin(){if(!isAdmin)return;let v=document.getElementById("inpNewPin").value.trim();if(!v||v.length<4){alert("PIN mới ít nhất 4 số");return;}state.settings.pin=v;save();alert("Đã đổi PIN Admin thành: "+v+" - Nhớ giữ kỹ, không chia sẻ cho nhân viên.");}
-function addEmp(){if(!isAdmin)return;let v=document.getElementById("inpNewEmp").value.trim();if(!v){alert("Nhập tên nhân viên");return;}if(state.settings.employees.includes(v)){alert("Tên này đã có");return;}state.settings.employees.push(v);save();populateEmployees();renderEmpList();document.getElementById("inpNewEmp").value="";alert("Đã thêm nhân viên: "+v);}
-function removeEmp(i){if(!isAdmin)return;if(!confirm("Xóa nhân viên "+state.settings.employees[i]+"?"))return;state.settings.employees.splice(i,1);save();populateEmployees();renderEmpList();}
-function renameEmp(i){if(!isAdmin)return;let old=state.settings.employees[i];let nv=prompt("Đổi tên nhân viên:",old);if(!nv||!nv.trim())return;state.settings.employees[i]=nv.trim();save();populateEmployees();renderEmpList();alert("Đã đổi "+old+" thành "+nv.trim());}
-function updateStarLock(){let btn=document.getElementById("btnSaveStar");let note=document.getElementById("starLockNote");if(!btn)return;if(isAdmin){btn.disabled=false;btn.style.opacity="1";if(note)note.innerText="✅ Bạn đang ở quyền Admin - có thể trao sao / trừ giờ công.";}else{btn.disabled=true;btn.style.opacity="0.45";if(note)note.innerText="🔒 Trao sao / trừ giờ công chỉ Admin mới làm được. Nhân viên chỉ xem sao của mình.";}}
-
-function save(){localStorage.setItem(KEY,JSON.stringify(state));updateProgress();let mt=document.getElementById("managerNameTop");if(mt)mt.innerText=state.settings.manager||"Quản lý";populateEmployees();}
+let state=JSON.parse(localStorage.getItem(KEY)||'{"ticks":{},"stars":{},"profile":{"name":"","ca":"Ca Sáng","kv":"FRESH"}}');
+function save(){localStorage.setItem(KEY,JSON.stringify(state));updateProgress();}
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function cleanup15(){let cut=new Date();cut.setDate(cut.getDate()-15);let cutStr=cut.toISOString().slice(0,10);let removed=0;for(let k in state.ticks){if(k.slice(0,10)<cutStr){delete state.ticks[k];removed++;}}for(let k in state.stars){if(k.slice(0,10)<cutStr){delete state.stars[k];removed++;}}if(removed) save();return removed;}
 function tickKey(kind,idx){return todayStr()+"|"+(state.profile.name||"Chưa chọn")+"|"+state.profile.ca+"|"+kind+"|"+idx;}
@@ -232,7 +213,7 @@ function renderChecks(){
 }
 function filterPhoto(f){renderPhotos(f);}
 let curStar=0;function setStar(n){curStar=n;document.getElementById("starText").innerText=n+" ⭐ - "+(n===1?"Sạch sẽ gọn gàng":n===2?"Kệ ngay ngắn, đầy đủ": "Xuất sắc - đủ 3 sao");}
-function saveStar(){if(!isAdmin){alert("Chỉ Admin mới trao sao. Nhân viên không chỉnh sửa được.");return;}if(!curStar){alert("Chọn sao trước đã");return;}let ke=document.getElementById("selKe").value;let k=todayStr()+"|"+ke;state.stars[k]={star:curStar,by:state.profile.name||"Chưa chọn",at:new Date().toLocaleString("vi-VN")};save();alert("Đã lưu "+curStar+" ⭐ cho "+ke);renderAdmin();}
+function saveStar(){if(!curStar){alert("Chọn sao trước đã");return;}let ke=document.getElementById("selKe").value;let k=todayStr()+"|"+ke;state.stars[k]={star:curStar,by:state.profile.name||"Chưa chọn",at:new Date().toLocaleString("vi-VN")};save();alert("Đã lưu "+curStar+" ⭐ cho "+ke);renderAdmin();}
 function saveProfile(){let n=document.getElementById("selName").value;let ca=document.getElementById("selCa").value;let kv=document.getElementById("selKV").value;if(!n){alert("Chọn tên trước đã");return;}state.profile={name:n,ca:ca,kv:kv};save();document.getElementById("curName").innerText=n;document.getElementById("helloName").innerText=n;document.getElementById("helloMeta").innerText=n+" • "+ca+" • "+kv+" • Dữ liệu giữ 15 ngày, tự xóa sau 15 ngày.";renderAll();alert("Xin chào "+n+"! Đã lưu ca "+ca);}
 function goTab(tab,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+tab).classList.add("active");document.querySelectorAll(".tabbar button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");else{document.querySelectorAll(".tabbar button").forEach(b=>{if(b.textContent.includes({home:"Hôm nay",photo:"Báo cáo",checklist:"Checklist",ke:"Kệ",admin:"Admin"}[tab]))b.classList.add("active")});}window.scrollTo({top:0,behavior:"smooth"});if(tab==="admin")renderAdmin();}
 function updateProgress(){let total=PHOTOS.length+Object.values(CHECKS).flat().length;let today=todayStr();let done=Object.keys(state.ticks).filter(k=>k.startsWith(today)).length;let pct=total?Math.round(done/total*100):0;document.getElementById("progBar").style.width=pct+"%";document.getElementById("progText").innerText=pct+"%";document.getElementById("statDone").innerText=done;document.getElementById("statTotal").innerText=total;let stars=Object.keys(state.stars).filter(k=>k.startsWith(today)).reduce((s,k)=>s+state.stars[k].star,0);document.getElementById("statStar").innerText=stars+" ⭐";}
@@ -260,7 +241,6 @@ function holidays(){
 function renderAll(){renderPhotos();renderChecks();updateProgress();renderAdmin();}
 let removed=cleanup15();
 holidays();
-document.getElementById("managerNameTop").innerText=state.settings.manager||"Quản lý";populateEmployees();updateStarLock();
 if(state.profile.name){document.getElementById("curName").innerText=state.profile.name;document.getElementById("helloName").innerText=state.profile.name;document.getElementById("selName").value=state.profile.name;}
 document.getElementById("adminDate").value=todayStr();
 renderAll();
