@@ -1,7 +1,7 @@
 {
-  "name": "Quản Lý Ca - Checklist & Báo Cáo Ảnh",
-  "short_name": "Quản Lý Ca",
-  "description": "App quản lý ca, checklist, báo cáo ảnh, phân kệ và trao sao - dùng chung cho tập thể, lưu 15 ngày tự động xóa",
+  "name": "Fresh QLTP - Quản Lý Fresh",
+  "short_name": "Fresh QLTP",
+  "description": "App quản lý Fresh, giá vốn, doanh thu, checklist quầy thịt cá, báo cáo ảnh - dùng chung cho tập thể, lưu 15 ngày tự động xóa",
   "id": "/",
   "start_url": "./index.html",
   "scope": "./",
@@ -44,8 +44,12 @@
   ],
   "shortcuts": [
     {
-      "name": "Checklist hôm nay",
+      "name": "Checklist Fresh hôm nay",
       "url": "./index.html#checklist"
+    },
+    {
+      "name": "Giá vốn & Doanh thu",
+      "url": "./index.html#fresh"
     },
     {
       "name": "Báo cáo ảnh",
