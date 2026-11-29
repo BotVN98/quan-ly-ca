@@ -1,63 +1,14 @@
 {
-  "name": "Fresh QLTP - Quản Lý Fresh",
+  "name": "Fresh QLTP",
   "short_name": "Fresh QLTP",
-  "description": "App quản lý Fresh, giá vốn, doanh thu, checklist quầy thịt cá, báo cáo ảnh - dùng chung cho tập thể, lưu 15 ngày tự động xóa",
-  "id": "/",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0f2e1f",
-  "theme_color": "#0f2e1f",
-  "lang": "vi",
-  "dir": "ltr",
-  "categories": [
-    "business",
-    "productivity",
-    "utilities"
-  ],
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Checklist Fresh hôm nay",
-      "url": "./index.html#checklist"
-    },
-    {
-      "name": "Giá vốn & Doanh thu",
-      "url": "./index.html#fresh"
-    },
-    {
-      "name": "Báo cáo ảnh",
-      "url": "./index.html#photo"
-    },
-    {
-      "name": "Admin - 15 ngày",
-      "url": "./index.html#admin"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
