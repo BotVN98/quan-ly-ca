@@ -1,7 +1,0 @@
-FIX ICON - CHI UP DE 3 FILE NAY LEN GITHUB
-1. Vao repo BotVN98/quan-ly-ca > Add file > Upload files
-2. Up de 3 file: index.html, manifest.json, .nojekyll (chon Replace / ghi de)
-3. Bam Commit changes
-4. Vao Settings > Pages > Branch main + / (root) > Save
-5. Mo link: https://botvn98.github.io/quan-ly-ca/
-Ly do: lan truoc icon up bi nam o goc, khong nam trong thu muc icons/ nen code cu khong tim thay. Ban fix nay da doi duong dan ve goc cho khop voi cach ban da up.
