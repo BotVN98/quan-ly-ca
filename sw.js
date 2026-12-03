@@ -1,10 +1,12 @@
 /* Service worker: thông báo + sẵn sàng nhận push (FCM) + cache để mở app khi mất mạng */
-var VER='v5',SHELL='shell-'+VER,LIB='lib-'+VER;
-var SHELL_FILES=['./','index.html','manifest.json','icon.png','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','icon-maskable-512.png','splash.png'];
+var VER='v4',SHELL='shell-'+VER,LIB='lib-'+VER;
+var SHELL_FILES=['./','index.html','manifest.json','icon.png','apple-touch-icon.png','favicon-32.png','icon-192.png','icon-512.png','splash.png'];
 /* Thư viện ghim phiên bản: tải sẵn lúc cài để lần mở đầu tiên đã dùng được offline */
 var LIB_FILES=[
   'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
-  'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap'
+  'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+  'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap'
 ];
 var LIB_HOSTS=['cdn.jsdelivr.net','cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'];
 function noop(){}
